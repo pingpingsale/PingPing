@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>PingPing</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+    <!--============================1. Thanh Tiêu Đề Và Thanh Tìm Kiếm=========================-->
+    <header class="dau-web">
+        <div class="thanh-tieu-de">
+            <a class="logo" href="#">PingPing</a>
+            <div class="thanhtimkiem">
+                <input type="search" id="oTimKiem" oninput="timKiemDeal()" placeholder="Tìm" />
+                <button type="button" onclick="timKiemDeal()">Tìm</button>
+            </div>
+            <button type="button" onclick="moMenu()" style="font-size: 24px; background: none; border: none; cursor: pointer;">
+                &#9776;
+            </button>
+        </div>
+    </header>
+    <!--===============================2. Thanh Menu =============================================-->
+    <div class="lop-phu-menu" id="lopPhuMenu" onclick="dongMenu()"></div>
+    <nav class="menu-truot" id="menuTruot">
+        <div class="menu-dau">
+            <span class="menu-tieu-de">PingPing Menu</span>
+            <button type="button" class="nut-dong-menu" onclick="dongMenu()">&times;</button>
+        </div>
+        <ul class="menu-danh-sach">
+            <li><a href="#" onclick="dongMenu()">Trang Chủ</a></li>
+            <li><a href="#khuVucDeal" onclick="dongMenu()">Săn Deal Hot Hôm Nay</a></li>
+            <li><a href="#khuVucDeal" onclick="locTuMenu('TikTok')">Mã giảm giá TikTok</a></li>
+            <li><a href="#khuVucDeal" onclick="locTuMenu('Shopee')">Mã giảm giá Shopee</a></li>
+            <li><a href="#khuVucDeal" onclick="locTuMenu('Lazada')">Mã giảm giá Lazada</a></li>
+            <hr class="menu-vach-ngan" />
+            <li><a href="#">Giỏ Hàng (Sắp ra mắt)</a></li>
+            <li><a href="#">Đăng nhập/ Đăng ký</a></li>
+        </ul>
+    </nav>
+    <!--================================3. Banner Quảng Cáo ===============================================-->
+    <div class="banner-khung">
+        <div class="banner-danh-sach" id="bannerList">
+            <img src="https://placehold.co/1200x400/e50914/ffffff?text=PingPing+Sale+1" alt="Sản Phẩm Nổi Bậc 1" />
+            <img src="https://placehold.co/1200x400/e50914/ffffff?text=PingPing+Sale+2" alt="Sản Phẩm Nổi Bậc 2" />
+            <img src="https://placehold.co/1200x400/e50914/ffffff?text=Chương+Trình+Khuyến+Mãi" alt="Chương Trình Khuyến Mãi" />
+            <img src="https://placehold.co/1200x400/e50914/ffffff?text=PingPing+Sale+1" alt="Sản Phẩm Nổi Bậc 1" />
+        </div>
+        <button type="button" class="nut-truot trai" onclick="chuyenSlide(-1)">&#10094;</button>
+        <button type="button" class="nut-truot phai" onclick="chuyenSlide(1)">&#10095;</button>
+    </div>
+    <!--==================================4. Khu Vực Sale========================================-->
+    <main class="noi-dung-chinh" id="khuVucDeal">
+        <h2>Deal Hot / Mã Giảm Giá Hôm Nay</h2>
+        <div class="bo-loc-san">
+            <button type="button" class="nut-loc dang-chon" onclick="locTheoSan('tat-ca',this)">Tất Cả</button>
+            <button type="button" class="nut-loc" onclick="locTheoSan('TikTok',this)">TikTok</button>
+            <button type="button" class="nut-loc" onclick="locTheoSan('Shopee',this)">Shopee</button>
+            <button type="button" class="nut-loc" onclick="locTheoSan('Lazada',this)">Lazada</button>
+        </div>
+        <div class="danh-sach-deal">
+            <div class="the-deal">
+                <div class="thong-tin-deal">
+                    <span class="nhan-san-shopee">Shopee</span>
+                    <h3>Gi&#x1EA3;m 50% t&#x1ED1;i &#x111;a 100K &#x111;&#x1A1;n t&#x1EEB; 0&#x111;</h3>
+                    <p>&#xC1;p d&#x1EE5;ng to&#xE0;n s&#xE0;n Shopee khung gi&#x1EDD; v&#xE0;ng 0H - 12H - 21H</p>
+                </div>
+                <div class="hanh-dong-deal">
+                    <button type="button" class="nut-copy" onclick="copyMa('PINGPING50', this)">Copy mã</button>
+                    <a href="/Home/BamDeal/1" target="_blank" rel="nofollow sponsored" class="nut-den-noi-ban">Đến Nơi Bán</a>
+                </div>
+            </div>
+            <div class="the-deal">
+                <div class="thong-tin-deal">
+                    <span class="nhan-san-tiktok">TikTok</span>
+                    <h3>Voucher gi&#x1EA3;m 40K &#x111;&#x1A1;n t&#x1EEB; 150K</h3>
+                    <p>&#xC1;p d&#x1EE5;ng cho ng&#xE0;nh h&#xE0;ng Th&#x1EDD;i trang &amp; Ph&#x1EE5; ki&#x1EC7;n TikTok Shop</p>
+                </div>
+                <div class="hanh-dong-deal">
+                    <button type="button" class="nut-copy" onclick="copyMa('TIKTOK40K', this)">Copy mã</button>
+                    <a href="/Home/BamDeal/2" target="_blank" rel="nofollow sponsored" class="nut-den-noi-ban">Đến Nơi Bán</a>
+                </div>
+            </div>
+            <div class="the-deal">
+                <div class="thong-tin-deal">
+                    <span class="nhan-san-lazada">Lazada</span>
+                    <h3>Ho&#xE0;n ti&#x1EC1;n 15% &#x2B; Freeship Max</h3>
+                    <p>Gi&#x1EA3;m th&#xEA;m 30K khi thanh to&#xE1;n qua v&#xED; &#x111;i&#x1EC7;n t&#x1EED;</p>
+                </div>
+                <div class="hanh-dong-deal">
+                    <button type="button" class="nut-copy" onclick="copyMa('LAZADA30', this)">Copy mã</button>
+                    <a href="/Home/BamDeal/3" target="_blank" rel="nofollow sponsored" class="nut-den-noi-ban">Đến Nơi Bán</a>
+                </div>
+            </div>
+        </div>
+        <!--========================5. Khu Vực Săn Deal Sản Phẩm===========================-->
+        <h2 class="tieu-de-muc" id="san-pham-hot">SẢN PHẨM BÁN CHẠY</h2>
+
+        <div class="luoi-san-pham">
+            <div class="the-san-pham" data-san="shopee">
+                <div class="khung-anh-san-pham">
+                    <img src="https://placehold.co/300x300/1c1c1c/ffffff?text=Tai&#x2B;Nghe" alt="Tai nghe Bluetooth Kh&#xF4;ng D&#xE2;y Ch&#x1ED1;ng &#x1ED2;n" />
+                    <span class="nhan-giam-gia">-45%</span>
+                </div>
+
+                <div class="thong-tin-san-pham">
+                    <span class="san-ban-san-pham">Shopee</span>
+                    <h3 class="ten-san-pham">Tai nghe Bluetooth Kh&#xF4;ng D&#xE2;y Ch&#x1ED1;ng &#x1ED2;n</h3>
+
+                    <div class="gia-sp">
+                        <span class="gia-moi">189.000&#x111;</span>
+                        <span class="gia-cu">350.000&#x111;</span>
+                    </div>
+
+                    <a href="/Home/BamSanPham/1" target="_blank" rel="nofollow sponsored" class="nut-mua-ngay">
+                        Mua ngay
+                    </a>
+                </div>
+            </div>
+            <div class="the-san-pham" data-san="tiktok">
+                <div class="khung-anh-san-pham">
+                    <img src="https://placehold.co/300x300/1c1c1c/ffffff?text=Ao&#x2B;Thun" alt="&#xC1;o Thun Nam Cotton Form R&#x1ED9;ng Unisex" />
+                    <span class="nhan-giam-gia">-50%</span>
+                </div>
+
+                <div class="thong-tin-san-pham">
+                    <span class="san-ban-san-pham">TikTok</span>
+                    <h3 class="ten-san-pham">&#xC1;o Thun Nam Cotton Form R&#x1ED9;ng Unisex</h3>
+
+                    <div class="gia-sp">
+                        <span class="gia-moi">99.000&#x111;</span>
+                        <span class="gia-cu">199.000&#x111;</span>
+                    </div>
+
+                    <a href="/Home/BamSanPham/2" target="_blank" rel="nofollow sponsored" class="nut-mua-ngay">
+                        Mua ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="chan-trang">
+        <div class="khung-chan-trang">
+            <!-- Cột 1: Thông tin thương hiệu -->
+            <div class="cot-footer">
+                <h3 class="logo-footer">PingPing</h3>
+                <p class="mo-ta-footer">
+                    Nền tảng tổng hợp mã giảm giá, voucher hot mỗi ngày từ Shopee, Lazada, TikTok Shop giúp bạn mua sắm tiết kiệm hơn.
+                </p>
+            </div>
+
+            <!-- Cột 2: Liên kết nhanh -->
+            <div class="cot-footer">
+                <h4>Danh mục nổi bật</h4>
+                <ul class="ds-lien-ket">
+                    <li><a href="#khuVucDeal" onclick="locTuMenu('TikTok')">Mã giảm giá TikTok</a></li>
+                    <li><a href="#khuVucDeal" onclick="locTuMenu('Shopee')">Voucher Shopee</a></li>
+                    <li><a href="#khuVucDeal" onclick="locTuMenu('Lazada')">Deal hot Lazada</a></li>
+                    <li><a href="#san-pham-hot">Sản phẩm bán chạy</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 3: Hỗ trợ & Pháp lý -->
+            <div class="cot-footer">
+                <h4>Hỗ trợ & Thông tin</h4>
+                <ul class="ds-lien-ket">
+                    <li><a href="#">Hướng dẫn lấy mã</a></li>
+                    <li><a href="#">Liên hệ hợp tác</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dòng bản quyền dưới cùng -->
+        <div class="ban-quyen">
+            <p>© 2026 PingPing. Một số liên kết trên trang là liên kết tiếp thị liên kết (Affiliate).</p>
+        </div>
+    </footer>
+    <script src="/js/hud.js"></script>
+    <script type="module" src="/_framework/Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js"></script>
+    <!-- Visual Studio Browser Link -->
+    <script type="text/javascript" src="/_vs/browserLink" async="async" id="__browserLink_initializationData" data-requestId="e5ebb4edc9264f2dbc48ad43e5a69c73" data-requestMappingFromServer="false" data-connectUrl="http://localhost:49506/54401366c09c46f992a85d13cf4add6c/browserLink"></script>
+    <!-- End Browser Link -->
+</body>
+</html>
