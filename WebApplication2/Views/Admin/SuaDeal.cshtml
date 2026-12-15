@@ -1,0 +1,90 @@
+﻿@model WebApplication2.Models.Deal
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Sửa Deal - PingPing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .khung-sua {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #e50914;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            margin-left: 15px;
+            color: #555;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="khung-sua">
+        <h2>Chỉnh Sửa Deal #@Model.Id</h2>
+        <form method="post" action="/Admin/SuaDeal">
+            <input type="hidden" name="Id" value="@Model.Id" />
+            
+            <label>Sàn thương mại</label>
+            <select name="San">
+                <option value="Shopee" selected="@(Model.San == "Shopee")">Shopee</option>
+                <option value="TikTok" selected="@(Model.San == "TikTok")">TikTok</option>
+                <option value="Lazada" selected="@(Model.San == "Lazada")">Lazada</option>
+            </select>
+
+            <label>Tiêu đề</label>
+            <input type="text" name="TieuDe" value="@Model.TieuDe" required />
+
+            <label>Mô tả</label>
+            <input type="text" name="MoTa" value="@Model.MoTa" required />
+
+            <label>Mã giảm giá</label>
+            <input type="text" name="MaGiamGia" value="@Model.MaGiamGia" required />
+
+            <label>Link Affiliate</label>
+            <input type="text" name="LinkAffiliate" value="@Model.LinkAffiliate" required />
+
+            <button type="submit">Lưu thay đổi</button>
+            <a href="/Admin">Hủy quay lại</a>
+        </form>
+    </div>
+</body>
+</html>

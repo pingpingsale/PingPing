@@ -1,0 +1,223 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản trị PingPing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #222;
+        }
+
+        .dau-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1c1c1c;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+            .dau-admin a {
+                color: #fff;
+                text-decoration: none;
+                background: #e50914;
+                padding: 8px 14px;
+                border-radius: 5px;
+                font-size: 14px;
+                margin-left: 10px;
+            }
+
+        .khung-muc {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #e50914;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-them {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .nut-them {
+            background: #28a745;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #2e3c50;
+            color: #fff;
+        }
+
+        .nut-sua {
+            background: #ffc107;
+            color: #000;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nut-xoa {
+            background: #dc3545;
+            color: #fff;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="dau-admin">
+        <strong>QUẢN TRỊ HỆ THỐNG PINGPING</strong>
+        <div>
+            <a href="/" target="_blank">Xem Trang Chủ</a>
+            <a href="/Admin/DangXuat">Đăng xuất</a>
+        </div>
+    </div>
+
+    <!-- 1. QUẢN LÝ DEAL -->
+    <div class="khung-muc">
+        <h2>1. Quản Lý Deal / Mã Giảm Giá</h2>
+        <form method="post" action="/Admin/ThemDeal" class="form-them">
+            <select name="San" required>
+                <option value="Shopee">Shopee</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Lazada">Lazada</option>
+            </select>
+            <input type="text" name="TieuDe" placeholder="Tiêu đề deal (VD: Giảm 50%...)" required />
+            <input type="text" name="MoTa" placeholder="Mô tả điều kiện áp dụng..." required />
+            <input type="text" name="MaGiamGia" placeholder="Mã giảm giá (VD: SALE50)" required />
+            <input type="text" name="LinkAffiliate" placeholder="Link Affiliate..." required />
+            <button type="submit" class="nut-them">+ Thêm Deal</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sàn</th>
+                    <th>Tiêu đề</th>
+                    <th>Mã</th>
+                    <th>Lượt bấm</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in ViewBag.DanhSachDeal)
+                {
+                    <tr>
+                        <td>@d.Id</td>
+                        <td><strong>@d.San</strong></td>
+                        <td>@d.TieuDe</td>
+                        <td>@d.MaGiamGia</td>
+                        <td><strong>@d.LuotClick</strong></td>
+                        <td>
+                            <a href="/Admin/SuaDeal/@d.Id" class="nut-sua">Sửa</a>
+                            <a href="/Admin/XoaDeal/@d.Id" class="nut-xoa" onclick="return confirm('Xóa deal này nhé?')">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2. QUẢN LÝ SẢN PHẨM -->
+    <div class="khung-muc">
+        <h2>2. Quản Lý Sản Phẩm Bán Chạy</h2>
+        <form method="post" action="/Admin/ThemSanPham" enctype="multipart/form-data" class="form-them">
+            <select name="San" required>
+                <option value="Shopee">Shopee</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Lazada">Lazada</option>
+            </select>
+            <input type="text" name="TenSanPham" placeholder="Tên sản phẩm..." required />
+            <input type="file" name="fileAnh" accept="image/*" title="Chọn ảnh từ máy tính" />
+            <input type="text" name="HinhAnh" placeholder="Hoặc dán link ảnh (nếu không tải file)..." />
+            <input type="text" name="PhanTramGiam" placeholder="% giảm (VD: -45%)" required />
+            <input type="text" name="GiaMoi" placeholder="Giá mới (VD: 189.000đ)" required />
+            <input type="text" name="GiaCu" placeholder="Giá cũ (VD: 350.000đ)" required />
+            <input type="text" name="LinkAffiliate" placeholder="Link Affiliate..." required />
+            <button type="submit" class="nut-them">+ Thêm Sản Phẩm</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ảnh</th>
+                    <th>Sàn</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá mới</th>
+                    <th>Lượt bấm</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in ViewBag.DanhSachSanPham)
+                {
+                    <tr>
+                        <td>@sp.Id</td>
+                        <td><img src="@sp.HinhAnh" width="45" height="45" style="object-fit:cover; border-radius:4px;" /></td>
+                        <td><strong>@sp.San</strong></td>
+                        <td>@sp.TenSanPham</td>
+                        <td>@sp.GiaMoi</td>
+                        <td><strong>@sp.LuotClick</strong></td>
+                        <td>
+                            <a href="/Admin/SuaSanPham/@sp.Id" class="nut-sua">Sửa</a>
+                            <a href="/Admin/XoaSanPham/@sp.Id" class="nut-xoa" onclick="return confirm('Xóa sản phẩm này nhé?')">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
